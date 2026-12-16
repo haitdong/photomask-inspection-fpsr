@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photomask inspection: a 42-second walkthrough | Hai Dong</title>
+<meta name="description" content="See how inspection logs and manufacturing data reveal first-pass failures, from an optical scan to the final report.">
+<meta property="og:image" content="https://haitdong.github.io/photomask-inspection-fpsr/preview.jpg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#04141d;color:#f6fbea;font:16px/1.52 system-ui,sans-serif;color-scheme:dark}
+main{max-width:min(1140px, calc((100svh - 146px)*16/9));min-width:min(100%,660px);margin:auto;padding:0 18px 20px}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+header{padding:16px 0}footer{padding:16px 0;color:#bad5de;font-size:.94rem}
+a{color:#77ffcf;text-decoration:none;font-weight:600}a:hover,a:focus{text-decoration:underline}
+h1{font-size:clamp(1rem,2vw,1.35rem);letter-spacing:-.03em;line-height:1.3;margin:0}
+video{width:100%;height:auto;aspect-ratio:16/9;background:#071e2c;display:block}
+details{margin-top:.6rem;max-width:72ch;color:#bad5de}summary{cursor:pointer}p{margin:.6rem 0}
+@media (max-width:680px){main{padding-inline:12px}header,footer{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body>
+<main>
+<header><h1>First-pass success in photomask inspection</h1><a href="./">Try the interactive demo →</a></header>
+<video muted autoplay playsinline controls preload="metadata" poster="preview.jpg" aria-label="42-second animated walkthrough of first-pass success rate, using illustrative inspection data" aria-describedby="transcript">
+<source src="FPSR_Walkthrough.mp4" type="video/mp4">
+<a href="FPSR_Walkthrough.mp4">Open the MP4</a>
+</video>
+<footer><span>Hai Dong · 42 seconds · Illustrative data</span>
+<nav><a href="https://github.com/haitdong/photomask-inspection-fpsr">Project on GitHub</a><a href="FPSR_Walkthrough.mp4" download>Download video</a><a href="https://haitdong.github.io/">Portfolio</a></nav></footer>
+<details id="transcript"><summary>Read the walkthrough</summary>
+<p>An optical tool scans a patterned photomask. The first-pass success rate (FPSR) measures how often an eligible inspection passes on its first attempt. A successful retry still counts as a first-pass failure.</p>
+<p>PowerShell collects equipment logs and settings. SQL retrieves production and defect records. Python reconstructs each cycle, matches the tool and timestamp, then checks the inspection totals.</p>
+<p>A known category with no defects gets a count of zero. Missing sensitivity stays unknown. Missing logs from a required tool put the official report on hold.</p>
+<p>In this example, six of six Type A inspections and two of four Type B inspections pass on the first attempt. That makes eight out of ten, or 80%. Both first-pass failures occurred on Type B. Engineers can examine failure reasons and inspection sensitivity to decide where to investigate.</p>
+</details></main></body></html>
